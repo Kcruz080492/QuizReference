@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="css/styles.css">
+  <title>Quiz: Referencias Bibliográficas en Word</title>
+</head>
+<body>
+
+<div class="app">
+  <div class="card" id="tarjeta">
+
+    <!-- ==========================================
+         ENCABEZADO
+    ========================================== -->
+    <div class="card-header">
+      <div class="etiqueta">📚 Quiz Educativo · Universidad de Oriente</div>
+      <h1>Referencias Bibliográficas en Microsoft Word</h1>
+      <p>Pon a prueba lo que aprendiste en clase</p>
+    </div>
+
+    <!-- ==========================================
+         PANTALLA DE BIENVENIDA
+    ========================================== -->
+    <div class="card-body" id="pantallaInicio">
+      <div class="bienvenida-icono">📖</div>
+      <h2 class="bienvenida-titulo">¡Bienvenido/a al desafío!</h2>
+      <p class="bienvenida-desc">
+        Este quiz tiene <strong>10 preguntas</strong> sobre cómo gestionar
+        citas y bibliografías en Microsoft Word.<br>
+        Lee con atención y selecciona la mejor respuesta.
+      </p>
+
+      <div class="info-chips">
+        <span class="chip">📝 10 preguntas</span>
+        <span class="chip">⏱ Sin límite de tiempo</span>
+        <span class="chip">💡 Retroalimentación inmediata</span>
+        <span class="chip">🔁 Puedes reiniciar</span>
+      </div>
+
+      <button class="btn btn-primario" onclick="iniciarJuego()">
+        🚀 Iniciar desafío
+      </button>
+    </div>
+
+    <!-- ==========================================
+         PANTALLA DE PREGUNTAS
+    ========================================== -->
+    <div class="card-body oculto" id="pantallaJuego">
+
+      <!-- Barra de progreso -->
+      <div class="progreso-wrap">
+        <div class="progreso-info">
+          <span class="progreso-label" id="labelProgreso">Pregunta 1 de 10</span>
+          <span class="progreso-puntaje" id="labelPuntaje">⭐ 0 pts</span>
+        </div>
+        <div class="barra-bg">
+          <div class="barra-fill" id="barraFill" style="width:0%"></div>
+        </div>
+      </div>
+
+      <!-- Número y texto de pregunta -->
+      <div class="numero-pregunta" id="numeroPregunta">PREGUNTA 1</div>
+      <p class="texto-pregunta" id="textoPregunta"></p>
+
+      <!-- Opciones -->
+      <div class="opciones" id="contenedorOpciones"></div>
+
+      <!-- Feedback (oculto hasta responder) -->
+      <div class="feedback oculto" id="feedback">
+        <span class="feedback-icono" id="feedbackIcono"></span>
+        <div class="feedback-texto">
+          <strong id="feedbackTitulo"></strong>
+          <span id="feedbackDetalle"></span>
+        </div>
+      </div>
+
+      <!-- Botón siguiente -->
+      <button class="btn btn-primario oculto" id="btnSiguiente" onclick="siguientePregunta()">
+        Siguiente pregunta →
+      </button>
+    </div>
+
+    <!-- ==========================================
+         PANTALLA FINAL
+    ========================================== -->
+    <div class="card-body oculto" id="pantallaFinal">
+      <div class="resultado-icono" id="resultadoIcono"></div>
+      <h2 class="resultado-titulo" id="resultadoTitulo"></h2>
+      <p class="resultado-subtitulo">Resultados de tu desafío</p>
+
+      <div class="puntaje-grande">
+        <div class="puntaje-numero" id="puntajeFinal"></div>
+        <div class="puntaje-total">de 10 respuestas correctas</div>
+      </div>
+
+      <div class="estadisticas">
+        <div class="stat verde">
+          <div class="stat-num" id="statCorrectas">0</div>
+          <div class="stat-label">✅ Correctas</div>
+        </div>
+        <div class="stat rojo">
+          <div class="stat-num" id="statIncorrectas">0</div>
+          <div class="stat-label">❌ Incorrectas</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num" id="statPorcentaje">0%</div>
+          <div class="stat-label">📊 Porcentaje</div>
+        </div>
+      </div>
+
+      <div class="mensaje-motivador" id="mensajeMotivador"></div>
+
+      <button class="btn btn-primario" onclick="reiniciarJuego()">
+        🔁 Reiniciar desafío
+      </button>
+      <button class="btn btn-secundario" onclick="verBienvenida()">
+        🏠 Volver al inicio
+      </button>
+    </div>
+
+  </div><!-- /.card -->
+</div><!-- /.app -->
+
+<script src="js/main.js"></script>
+</body>
+</html>
